@@ -1,0 +1,1618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Grand Horizon Hotel</title>
+
+    <!-- Google Fonts & Font Awesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <style>
+        /* ---------- RESET & BASE ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold: #c9a96e;
+            --gold-light: #e8d5b5;
+            --gold-dark: #a8894e;
+            --navy: #1a2a3a;
+            --navy-light: #2c4055;
+            --cream: #faf6f0;
+            --white: #ffffff;
+            --gray: #6b7a8a;
+            --light-gray: #eef2f5;
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.10);
+            --shadow-hover: 0 16px 48px rgba(0, 0, 0, 0.16);
+            --radius: 12px;
+            --transition: 0.3s ease;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--cream);
+            color: var(--navy);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        ul {
+            list-style: none;
+        }
+
+        /* ---------- SCROLLBAR ---------- */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--cream);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold);
+            border-radius: 10px;
+        }
+
+        /* ---------- UTILITY ---------- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.6rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 8px;
+        }
+        .section-subtitle {
+            font-size: 1rem;
+            color: var(--gray);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+        .section-divider {
+            width: 60px;
+            height: 3px;
+            background: var(--gold);
+            margin: 12px 0 28px 0;
+            border-radius: 4px;
+        }
+        .text-center {
+            text-align: center;
+        }
+        .text-center .section-divider {
+            margin: 12px auto 28px auto;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 36px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            letter-spacing: 0.3px;
+        }
+
+        .btn-primary {
+            background: var(--gold);
+            color: var(--white);
+        }
+        .btn-primary:hover {
+            background: var(--gold-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(201, 169, 110, 0.35);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--navy);
+            border: 2px solid var(--navy);
+        }
+        .btn-outline:hover {
+            background: var(--navy);
+            color: var(--white);
+        }
+
+        .btn-outline-light {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+        .btn-outline-light:hover {
+            background: var(--white);
+            color: var(--navy);
+        }
+
+        /* ---------- HEADER / NAV ---------- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(26, 42, 58, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            background: rgba(26, 42, 58, 0.97);
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 74px;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: 1px;
+        }
+        .logo span {
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            position: relative;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: var(--transition);
+        }
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--white);
+        }
+
+        .nav-cta {
+            background: var(--gold);
+            color: var(--white) !important;
+            padding: 8px 22px;
+            border-radius: 50px;
+            font-weight: 600;
+        }
+        .nav-cta::after {
+            display: none !important;
+        }
+        .nav-cta:hover {
+            background: var(--gold-dark) !important;
+            color: var(--white) !important;
+        }
+
+        /* Mobile Toggle */
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+        }
+        .nav-toggle span {
+            display: block;
+            width: 26px;
+            height: 2.5px;
+            background: var(--white);
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+        .nav-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        .nav-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .nav-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* ---------- PAGES ---------- */
+        .page {
+            display: none;
+            min-height: 100vh;
+            padding-top: 74px;
+            animation: fadeUp 0.5s ease;
+        }
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeUp {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ---------- HOME HERO ---------- */
+        .hero {
+            position: relative;
+            min-height: 92vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, var(--navy) 0%, #0f1a24 100%);
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1600&q=80') center/cover no-repeat;
+            opacity: 0.25;
+            filter: brightness(0.7);
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+            padding: 40px 0;
+        }
+        .hero-content .badge {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--white);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            padding: 6px 20px;
+            border-radius: 50px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.2rem;
+            font-weight: 700;
+            color: var(--white);
+            line-height: 1.1;
+            margin-bottom: 18px;
+        }
+        .hero-content h1 span {
+            color: var(--gold);
+        }
+        .hero-content p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1.15rem;
+            max-width: 500px;
+            margin-bottom: 32px;
+            line-height: 1.7;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        /* ---------- AMENITIES ---------- */
+        .amenities {
+            padding: 80px 0 60px 0;
+            background: var(--white);
+        }
+        .amenities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 32px;
+            margin-top: 20px;
+        }
+        .amenity-item {
+            text-align: center;
+            padding: 28px 16px;
+            border-radius: var(--radius);
+            background: var(--cream);
+            transition: var(--transition);
+        }
+        .amenity-item:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow);
+        }
+        .amenity-item i {
+            font-size: 2.4rem;
+            color: var(--gold);
+            margin-bottom: 12px;
+        }
+        .amenity-item h4 {
+            font-size: 1.05rem;
+            font-weight: 600;
+        }
+        .amenity-item p {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin-top: 4px;
+        }
+
+        /* ---------- ROOMS (Home preview + Rooms page) ---------- */
+        .rooms-section {
+            padding: 80px 0;
+            background: var(--cream);
+        }
+        .rooms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+            margin-top: 16px;
+        }
+
+        .room-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        .room-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+        }
+        .room-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+        }
+        .room-card-body {
+            padding: 24px 26px 28px;
+        }
+        .room-card-body h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+        .room-card-body .room-meta {
+            display: flex;
+            gap: 18px;
+            font-size: 0.85rem;
+            color: var(--gray);
+            margin: 6px 0 10px;
+        }
+        .room-card-body .room-meta i {
+            margin-right: 4px;
+            color: var(--gold);
+        }
+        .room-card-body .room-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gold-dark);
+            margin: 8px 0 16px;
+        }
+        .room-card-body .room-price small {
+            font-size: 0.85rem;
+            font-weight: 400;
+            color: var(--gray);
+        }
+        .room-card-body .btn {
+            width: 100%;
+            text-align: center;
+        }
+
+        /* ---------- TESTIMONIALS ---------- */
+        .testimonials {
+            padding: 70px 0 80px;
+            background: var(--white);
+        }
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 28px;
+            margin-top: 16px;
+        }
+        .testimonial-card {
+            background: var(--cream);
+            padding: 28px 24px;
+            border-radius: var(--radius);
+            border-left: 4px solid var(--gold);
+        }
+        .testimonial-card p {
+            font-style: italic;
+            color: var(--navy);
+            font-size: 0.98rem;
+        }
+        .testimonial-card .author {
+            margin-top: 14px;
+            font-weight: 600;
+            color: var(--gold-dark);
+        }
+        .testimonial-card .author span {
+            font-weight: 400;
+            color: var(--gray);
+            font-size: 0.85rem;
+        }
+
+        /* ---------- BOOKING PAGE ---------- */
+        .booking-page {
+            padding: 120px 0 80px;
+            background: var(--cream);
+        }
+        .booking-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 48px;
+            box-shadow: var(--shadow);
+        }
+        .booking-wrapper .booking-info h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+        }
+        .booking-wrapper .booking-info p {
+            color: var(--gray);
+            margin: 8px 0 20px;
+        }
+        .booking-info .feature-list li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 0;
+            font-size: 0.95rem;
+        }
+        .booking-info .feature-list i {
+            color: var(--gold);
+            font-size: 1.2rem;
+            width: 24px;
+        }
+
+        .booking-form label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 4px;
+        }
+        .booking-form input,
+        .booking-form select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1.5px solid var(--light-gray);
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            background: var(--cream);
+            margin-bottom: 16px;
+        }
+        .booking-form input:focus,
+        .booking-form select:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 4px rgba(201, 169, 110, 0.15);
+        }
+        .booking-form .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        .booking-form .btn {
+            width: 100%;
+            margin-top: 8px;
+            padding: 16px;
+            font-size: 1rem;
+        }
+
+        /* ---------- PAYMENT PAGE ---------- */
+        .payment-page {
+            padding: 120px 0 80px;
+            background: var(--cream);
+        }
+        .payment-wrapper {
+            max-width: 640px;
+            margin: 0 auto;
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 48px;
+            box-shadow: var(--shadow);
+        }
+        .payment-wrapper h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            text-align: center;
+        }
+        .payment-wrapper .sub {
+            text-align: center;
+            color: var(--gray);
+            margin-bottom: 28px;
+        }
+        .payment-summary {
+            background: var(--cream);
+            padding: 18px 24px;
+            border-radius: var(--radius);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 28px;
+        }
+        .payment-summary .total {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--gold-dark);
+        }
+
+        .payment-form label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 4px;
+        }
+        .payment-form input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1.5px solid var(--light-gray);
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            background: var(--cream);
+            margin-bottom: 16px;
+        }
+        .payment-form input:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 4px rgba(201, 169, 110, 0.15);
+        }
+        .payment-form .card-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 16px;
+        }
+        .payment-form .btn {
+            width: 100%;
+            padding: 16px;
+            font-size: 1rem;
+            margin-top: 8px;
+        }
+
+        /* ---------- ABOUT ---------- */
+        .about-page {
+            padding: 120px 0 80px;
+            background: var(--white);
+        }
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+        .about-grid img {
+            width: 100%;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            object-fit: cover;
+            height: 400px;
+        }
+        .about-grid h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.6rem;
+        }
+        .about-grid p {
+            color: var(--gray);
+            margin: 16px 0;
+            line-height: 1.8;
+        }
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-top: 24px;
+        }
+        .about-stats .stat {
+            text-align: center;
+            background: var(--cream);
+            padding: 18px;
+            border-radius: var(--radius);
+        }
+        .about-stats .stat h3 {
+            font-size: 2rem;
+            color: var(--gold-dark);
+        }
+        .about-stats .stat p {
+            font-size: 0.85rem;
+            color: var(--gray);
+            margin: 0;
+        }
+
+        /* ---------- CONTACT ---------- */
+        .contact-page {
+            padding: 120px 0 80px;
+            background: var(--cream);
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 48px;
+            box-shadow: var(--shadow);
+        }
+        .contact-grid h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+        }
+        .contact-grid p {
+            color: var(--gray);
+            margin: 8px 0 20px;
+        }
+        .contact-info li {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 10px 0;
+            font-size: 0.98rem;
+        }
+        .contact-info i {
+            color: var(--gold);
+            font-size: 1.3rem;
+            width: 28px;
+        }
+        .contact-form label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 4px;
+        }
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1.5px solid var(--light-gray);
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            background: var(--cream);
+            margin-bottom: 16px;
+            resize: vertical;
+        }
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 4px rgba(201, 169, 110, 0.15);
+        }
+        .contact-form .btn {
+            width: 100%;
+            padding: 16px;
+        }
+
+        /* ---------- FOOTER ---------- */
+        footer {
+            background: var(--navy);
+            color: rgba(255, 255, 255, 0.8);
+            padding: 48px 0 24px;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            padding-bottom: 32px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .footer-grid h4 {
+            color: var(--white);
+            font-size: 1.1rem;
+            margin-bottom: 14px;
+        }
+        .footer-grid .logo {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+        }
+        .footer-grid p {
+            font-size: 0.92rem;
+            line-height: 1.7;
+        }
+        .footer-grid ul li {
+            padding: 4px 0;
+            font-size: 0.92rem;
+        }
+        .footer-grid ul li a:hover {
+            color: var(--gold);
+        }
+        .footer-social {
+            display: flex;
+            gap: 14px;
+            margin-top: 12px;
+        }
+        .footer-social a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--white);
+            transition: var(--transition);
+        }
+        .footer-social a:hover {
+            background: var(--gold);
+            transform: translateY(-3px);
+        }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 24px;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        /* ---------- TOAST ---------- */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--navy);
+            color: var(--white);
+            padding: 18px 30px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-hover);
+            border-left: 4px solid var(--gold);
+            transform: translateY(120px);
+            opacity: 0;
+            transition: 0.4s ease;
+            z-index: 9999;
+            max-width: 380px;
+        }
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        .toast i {
+            color: var(--gold);
+            margin-right: 10px;
+        }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 992px) {
+            .booking-wrapper,
+            .contact-grid,
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            .about-grid img {
+                height: 280px;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 74px;
+                left: 0;
+                width: 100%;
+                background: var(--navy);
+                flex-direction: column;
+                padding: 32px 24px;
+                gap: 18px;
+                transform: translateY(-120%);
+                transition: var(--transition);
+                border-bottom: 2px solid var(--gold);
+                box-shadow: var(--shadow);
+            }
+            .nav-links.open {
+                transform: translateY(0);
+            }
+            .nav-toggle {
+                display: flex;
+            }
+
+            .hero-content h1 {
+                font-size: 2.8rem;
+            }
+            .hero-content p {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+            .booking-wrapper,
+            .contact-grid {
+                padding: 24px;
+            }
+            .payment-wrapper {
+                padding: 24px;
+            }
+            .booking-form .form-row {
+                grid-template-columns: 1fr;
+            }
+            .payment-form .card-row {
+                grid-template-columns: 1fr;
+            }
+            .about-stats {
+                grid-template-columns: 1fr 1fr;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+            .hero-buttons .btn {
+                width: 100%;
+                text-align: center;
+            }
+            .rooms-grid {
+                grid-template-columns: 1fr;
+            }
+            .testimonial-grid {
+                grid-template-columns: 1fr;
+            }
+            .about-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========== TOAST ========== -->
+    <div class="toast" id="toast"><i class="fas fa-check-circle"></i> <span id="toastMsg">Done!</span></div>
+
+    <!-- ========== HEADER ========== -->
+    <header id="header">
+        <div class="container nav-container">
+            <a href="#" class="logo" data-page="home">Grand<span>Horizon</span></a>
+            <nav class="nav-links" id="navLinks">
+                <a href="#" data-page="home" class="active">Home</a>
+                <a href="#" data-page="rooms">Rooms</a>
+                <a href="#" data-page="booking">Book</a>
+                <a href="#" data-page="about">About</a>
+                <a href="#" data-page="contact">Contact</a>
+                <a href="#" data-page="payment" class="nav-cta"><i class="fas fa-credit-card"></i> Pay Now</a>
+            </nav>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ========== PAGE: HOME ========== -->
+    <section class="page active" id="page-home">
+        <!-- Hero -->
+        <div class="hero">
+            <div class="container hero-content">
+                <span class="badge"><i class="fas fa-star"></i> Award-Winning Luxury</span>
+                <h1>Stay Like <span>Royalty</span><br />In the City</h1>
+                <p>Experience world-class hospitality, exquisite dining, and breathtaking views at Grand Horizon — where every stay becomes a cherished memory.</p>
+                <div class="hero-buttons">
+                    <a href="#" data-page="booking" class="btn btn-primary"><i class="fas fa-calendar-check"></i> Book Now</a>
+                    <a href="#" data-page="rooms" class="btn btn-outline-light"><i class="fas fa-bed"></i> View Rooms</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Amenities -->
+        <div class="amenities">
+            <div class="container">
+                <div class="text-center">
+                    <p class="section-subtitle">Why Stay With Us</p>
+                    <h2 class="section-title">Unmatched Amenities</h2>
+                    <div class="section-divider"></div>
+                </div>
+                <div class="amenities-grid">
+                    <div class="amenity-item">
+                        <i class="fas fa-swimmer"></i>
+                        <h4>Infinity Pool</h4>
+                        <p>Rooftop pool with skyline views</p>
+                    </div>
+                    <div class="amenity-item">
+                        <i class="fas fa-utensils"></i>
+                        <h4>Fine Dining</h4>
+                        <p>Michelin-starred culinary experiences</p>
+                    </div>
+                    <div class="amenity-item">
+                        <i class="fas fa-spa"></i>
+                        <h4>Luxury Spa</h4>
+                        <p>Rejuvenating treatments &amp; wellness</p>
+                    </div>
+                    <div class="amenity-item">
+                        <i class="fas fa-dumbbell"></i>
+                        <h4>Fitness Center</h4>
+                        <p>State-of-the-art gym 24/7</p>
+                    </div>
+                    <div class="amenity-item">
+                        <i class="fas fa-wifi"></i>
+                        <h4>High-Speed WiFi</h4>
+                        <p>Complimentary throughout the hotel</p>
+                    </div>
+                    <div class="amenity-item">
+                        <i class="fas fa-concierge-bell"></i>
+                        <h4>Concierge</h4>
+                        <p>Personalized service around the clock</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Rooms Preview -->
+        <div class="rooms-section">
+            <div class="container">
+                <div class="text-center">
+                    <p class="section-subtitle">Our Suites</p>
+                    <h2 class="section-title">Featured Rooms</h2>
+                    <div class="section-divider"></div>
+                </div>
+                <div class="rooms-grid" id="homeRooms">
+                    <!-- filled by JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Testimonials -->
+        <div class="testimonials">
+            <div class="container">
+                <div class="text-center">
+                    <p class="section-subtitle">Guest Stories</p>
+                    <h2 class="section-title">What Our Guests Say</h2>
+                    <div class="section-divider"></div>
+                </div>
+                <div class="testimonial-grid">
+                    <div class="testimonial-card">
+                        <p>"An unforgettable stay! The views, the service, the food — everything was perfect. We'll definitely be back."</p>
+                        <div class="author">— Sarah &amp; Michael <span>· New York</span></div>
+                    </div>
+                    <div class="testimonial-card">
+                        <p>"The Grand Horizon exceeded all our expectations. The staff treated us like family, and the rooms were stunning."</p>
+                        <div class="author">— The Lee Family <span>· Singapore</span></div>
+                    </div>
+                    <div class="testimonial-card">
+                        <p>"Absolutely breathtaking. From the moment we arrived, we felt like royalty. The infinity pool is a must-try!"</p>
+                        <div class="author">— Emma &amp; James <span>· London</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== PAGE: ROOMS ========== -->
+    <section class="page" id="page-rooms">
+        <div class="rooms-section" style="padding-top:120px;">
+            <div class="container">
+                <div class="text-center">
+                    <p class="section-subtitle">Luxury Accommodations</p>
+                    <h2 class="section-title">Our Rooms &amp; Suites</h2>
+                    <div class="section-divider"></div>
+                    <p style="color:var(--gray); max-width:600px; margin:0 auto 30px;">Choose from our curated selection of elegant rooms, each designed for your ultimate comfort and relaxation.</p>
+                </div>
+                <div class="rooms-grid" id="allRooms">
+                    <!-- filled by JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== PAGE: BOOKING ========== -->
+    <section class="page" id="page-booking">
+        <div class="booking-page">
+            <div class="container">
+                <div class="booking-wrapper">
+                    <div class="booking-info">
+                        <p class="section-subtitle">Secure Your Stay</p>
+                        <h2>Book Your <br /><span style="color:var(--gold);">Dream Getaway</span></h2>
+                        <p>Fill in your details and we'll take care of the rest. Instant confirmation and best rate guaranteed.</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-check-circle"></i> Best price guarantee</li>
+                            <li><i class="fas fa-check-circle"></i> Free cancellation up to 48h</li>
+                            <li><i class="fas fa-check-circle"></i> Complimentary breakfast included</li>
+                            <li><i class="fas fa-check-circle"></i> Early check-in / late check-out</li>
+                        </ul>
+                        <div style="margin-top:24px; background:var(--cream); padding:20px 24px; border-radius:var(--radius);">
+                            <p style="font-weight:600; font-size:0.95rem;"><i class="fas fa-phone" style="color:var(--gold);"></i> Need help? Call us: <span style="color:var(--gold-dark);">+1 (800) 555-0199</span></p>
+                        </div>
+                    </div>
+                    <form class="booking-form" id="bookingForm">
+                        <label for="bookName">Full Name *</label>
+                        <input type="text" id="bookName" placeholder="e.g. John Doe" required />
+
+                        <label for="bookEmail">Email Address *</label>
+                        <input type="email" id="bookEmail" placeholder="john@example.com" required />
+
+                        <label for="bookRoom">Select Room *</label>
+                        <select id="bookRoom" required>
+                            <option value="">— Choose a room —</option>
+                            <option value="Deluxe King">Deluxe King – $220/night</option>
+                            <option value="Queen Suite">Queen Suite – $280/night</option>
+                            <option value="Executive Suite">Executive Suite – $380/night</option>
+                            <option value="Presidential Penthouse">Presidential Penthouse – $580/night</option>
+                        </select>
+
+                        <div class="form-row">
+                            <div>
+                                <label for="bookCheckIn">Check-In *</label>
+                                <input type="date" id="bookCheckIn" required />
+                            </div>
+                            <div>
+                                <label for="bookCheckOut">Check-Out *</label>
+                                <input type="date" id="bookCheckOut" required />
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div>
+                                <label for="bookGuests">Guests *</label>
+                                <input type="number" id="bookGuests" min="1" max="6" value="2" required />
+                            </div>
+                            <div>
+                                <label for="bookNights">Nights</label>
+                                <input type="number" id="bookNights" min="1" max="30" value="1" required />
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary"><i class="fas fa-arrow-right"></i> Proceed to Payment</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== PAGE: PAYMENT ========== -->
+    <section class="page" id="page-payment">
+        <div class="payment-page">
+            <div class="container">
+                <div class="payment-wrapper">
+                    <h2><i class="fas fa-credit-card" style="color:var(--gold);"></i> Complete Payment</h2>
+                    <p class="sub">Secure your reservation with a quick and safe payment.</p>
+
+                    <div class="payment-summary">
+                        <div>
+                            <strong>Booking Summary</strong>
+                            <p style="font-size:0.85rem; color:var(--gray); margin:0;" id="paySummary">Deluxe King · 2 nights · 2 guests</p>
+                        </div>
+                        <div class="total" id="payTotal">$440</div>
+                    </div>
+
+                    <form class="payment-form" id="paymentForm">
+                        <label for="cardName">Cardholder Name *</label>
+                        <input type="text" id="cardName" placeholder="e.g. John Doe" required />
+
+                        <label for="cardNumber">Card Number *</label>
+                        <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" required />
+
+                        <div class="card-row">
+                            <div>
+                                <label for="cardExpiry">Expiry Date *</label>
+                                <input type="text" id="cardExpiry" placeholder="MM/YY" maxlength="5" required />
+                            </div>
+                            <div>
+                                <label for="cardCvc">CVC *</label>
+                                <input type="text" id="cardCvc" placeholder="123" maxlength="4" required />
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary"><i class="fas fa-lock"></i> Pay Now — <span id="payBtnTotal">$440</span></button>
+                        <p style="font-size:0.8rem; color:var(--gray); text-align:center; margin-top:12px;">
+                            <i class="fas fa-shield-alt"></i> Your payment is encrypted and secure.
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== PAGE: ABOUT ========== -->
+    <section class="page" id="page-about">
+        <div class="about-page">
+            <div class="container">
+                <div class="about-grid">
+                    <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800&q=80" alt="Grand Horizon Hotel exterior" />
+                    <div>
+                        <p class="section-subtitle">Our Story</p>
+                        <h2>A Legacy of <span style="color:var(--gold);">Excellence</span></h2>
+                        <p>Founded in 1985, Grand Horizon has been a beacon of luxury and hospitality in the heart of the city. With a commitment to personalized service and timeless elegance, we've hosted royalty, celebrities, and discerning travelers from around the world.</p>
+                        <p>Every detail — from our handpicked furnishings to our farm-to-table dining — is crafted to create an experience that lingers long after you've checked out.</p>
+                        <div class="about-stats">
+                            <div class="stat">
+                                <h3>40+</h3>
+                                <p>Years of Excellence</p>
+                            </div>
+                            <div class="stat">
+                                <h3>128</h3>
+                                <p>Luxury Rooms</p>
+                            </div>
+                            <div class="stat">
+                                <h3>4.9★</h3>
+                                <p>Guest Rating</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== PAGE: CONTACT ========== -->
+    <section class="page" id="page-contact">
+        <div class="contact-page">
+            <div class="container">
+                <div class="contact-grid">
+                    <div>
+                        <p class="section-subtitle">Get in Touch</p>
+                        <h2>We're Here to <span style="color:var(--gold);">Help</span></h2>
+                        <p>Have questions about your stay, special requests, or group bookings? Reach out to our dedicated team.</p>
+                        <ul class="contact-info">
+                            <li><i class="fas fa-map-marker-alt"></i> 888 Grand Avenue, New York, NY 10001</li>
+                            <li><i class="fas fa-phone"></i> +1 (800) 555-0199</li>
+                            <li><i class="fas fa-envelope"></i> reservations@grandhorizon.com</li>
+                            <li><i class="fas fa-clock"></i> 24/7 Guest Services</li>
+                        </ul>
+                        <div style="margin-top:20px; display:flex; gap:12px;">
+                            <a href="#" style="color:var(--gold); font-size:1.8rem;"><i class="fab fa-instagram"></i></a>
+                            <a href="#" style="color:var(--gold); font-size:1.8rem;"><i class="fab fa-facebook"></i></a>
+                            <a href="#" style="color:var(--gold); font-size:1.8rem;"><i class="fab fa-twitter"></i></a>
+                            <a href="#" style="color:var(--gold); font-size:1.8rem;"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                    <form class="contact-form" id="contactForm">
+                        <label for="contactName">Your Name *</label>
+                        <input type="text" id="contactName" placeholder="Full name" required />
+
+                        <label for="contactEmail">Email *</label>
+                        <input type="email" id="contactEmail" placeholder="you@example.com" required />
+
+                        <label for="contactSubject">Subject</label>
+                        <input type="text" id="contactSubject" placeholder="Booking inquiry, etc." />
+
+                        <label for="contactMessage">Message *</label>
+                        <textarea id="contactMessage" rows="4" placeholder="Tell us how we can help..." required></textarea>
+
+                        <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="logo">Grand<span>Horizon</span></div>
+                    <p style="margin-top:8px; max-width:300px;">Elevating hospitality since 1985. We create unforgettable experiences in the heart of the city.</p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#" data-page="home">Home</a></li>
+                        <li><a href="#" data-page="rooms">Rooms</a></li>
+                        <li><a href="#" data-page="booking">Book Now</a></li>
+                        <li><a href="#" data-page="about">About Us</a></li>
+                        <li><a href="#" data-page="contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Cancellation Policy</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Careers</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Newsletter</h4>
+                    <p>Subscribe for exclusive offers and updates.</p>
+                    <form style="display:flex; gap:8px; margin-top:10px;" id="newsletterForm">
+                        <input type="email" placeholder="Your email" style="flex:1; padding:10px 14px; border-radius:50px; border:none; font-size:0.9rem;" required />
+                        <button type="submit" style="background:var(--gold); border:none; padding:10px 16px; border-radius:50px; color:white; font-weight:600; cursor:pointer; white-space:nowrap;">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 Grand Horizon Hotel. All rights reserved. Made with <i class="fas fa-heart" style="color:var(--gold);"></i>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========== JAVASCRIPT ========== -->
+    <script>
+        (function() {
+            'use strict';
+
+            // ----- DATA -----
+            const rooms = [{
+                id: 1,
+                name: 'Deluxe King',
+                desc: 'Spacious room with king-size bed, city view, and marble bathroom.',
+                price: 220,
+                image: 'https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=600&q=80',
+                size: '42 m²',
+                beds: '1 King'
+            }, {
+                id: 2,
+                name: 'Queen Suite',
+                desc: 'Elegant suite with separate living area, queen bed, and skyline views.',
+                price: 280,
+                image: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=600&q=80',
+                size: '58 m²',
+                beds: '1 Queen + Sofa'
+            }, {
+                id: 3,
+                name: 'Executive Suite',
+                desc: 'Premium suite with office space, luxury bath, and panoramic windows.',
+                price: 380,
+                image: 'https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=600&q=80',
+                size: '74 m²',
+                beds: '1 King + Workspace'
+            }, {
+                id: 4,
+                name: 'Presidential Penthouse',
+                desc: 'The ultimate in luxury with a private terrace, jacuzzi, and 360° views.',
+                price: 580,
+                image: 'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=600&q=80',
+                size: '120 m²',
+                beds: '1 King + 2 Twins'
+            }];
+
+            // ----- DOM refs -----
+            const pages = document.querySelectorAll('.page');
+            const navLinks = document.querySelectorAll('.nav-links a[data-page]');
+            const navToggle = document.getElementById('navToggle');
+            const navLinksContainer = document.getElementById('navLinks');
+            const header = document.getElementById('header');
+
+            const homeRooms = document.getElementById('homeRooms');
+            const allRooms = document.getElementById('allRooms');
+
+            const bookingForm = document.getElementById('bookingForm');
+            const paymentForm = document.getElementById('paymentForm');
+            const contactForm = document.getElementById('contactForm');
+            const newsletterForm = document.getElementById('newsletterForm');
+
+            const paySummary = document.getElementById('paySummary');
+            const payTotal = document.getElementById('payTotal');
+            const payBtnTotal = document.getElementById('payBtnTotal');
+
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMsg');
+
+            let toastTimer = null;
+
+            // ----- Helpers -----
+            function showToast(msg, icon = 'fas fa-check-circle') {
+                toastMsg.textContent = msg;
+                toast.querySelector('i').className = icon;
+                toast.classList.add('show');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
+            }
+
+            function navigateTo(pageId) {
+                // hide all pages
+                pages.forEach(p => p.classList.remove('active'));
+                const target = document.getElementById('page-' + pageId);
+                if (target) target.classList.add('active');
+
+                // update nav
+                navLinks.forEach(a => {
+                    a.classList.toggle('active', a.dataset.page === pageId);
+                });
+
+                // close mobile nav
+                navLinksContainer.classList.remove('open');
+                navToggle.classList.remove('active');
+
+                // scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            // ----- Render rooms -----
+            function renderRoomCards(container, limit = null) {
+                const list = limit ? rooms.slice(0, limit) : rooms;
+                container.innerHTML = list.map(r => `
+                    <div class="room-card">
+                        <img src="${r.image}" alt="${r.name}" loading="lazy" />
+                        <div class="room-card-body">
+                            <h3>${r.name}</h3>
+                            <div class="room-meta">
+                                <span><i class="fas fa-arrows-alt"></i> ${r.size}</span>
+                                <span><i class="fas fa-bed"></i> ${r.beds}</span>
+                            </div>
+                            <p style="color:var(--gray); font-size:0.92rem; margin:4px 0 8px;">${r.desc}</p>
+                            <div class="room-price">$${r.price} <small>/ night</small></div>
+                            <a href="#" data-page="booking" class="btn btn-primary book-now-btn" data-room="${r.name}" data-price="${r.price}">
+                                <i class="fas fa-calendar-check"></i> Book Now
+                            </a>
+                        </div>
+                    </div>
+                `).join('');
+
+                // attach book-now click events
+                container.querySelectorAll('.book-now-btn').forEach(btn => {
+                    btn.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        const roomName = this.dataset.room;
+                        const price = this.dataset.price;
+                        // pre-fill booking form
+                        const select = document.getElementById('bookRoom');
+                        if (select) {
+                            for (let opt of select.options) {
+                                if (opt.text.includes(roomName)) {
+                                    select.value = opt.value;
+                                    break;
+                                }
+                            }
+                        }
+                        navigateTo('booking');
+                        showToast(`Selected ${roomName} — ready to book!`);
+                    });
+                });
+            }
+
+            // ----- Update payment summary from booking -----
+            function updatePaymentSummary() {
+                const roomSelect = document.getElementById('bookRoom');
+                const nights = document.getElementById('bookNights');
+                const guests = document.getElementById('bookGuests');
+
+                const roomText = roomSelect.options[roomSelect.selectedIndex]?.text || 'Deluxe King';
+                const roomName = roomText.split(' – ')[0] || 'Deluxe King';
+                const priceMatch = roomText.match(/\$(\d+)/);
+                const price = priceMatch ? parseInt(priceMatch[1]) : 220;
+                const n = parseInt(nights.value) || 1;
+                const g = parseInt(guests.value) || 1;
+
+                const total = price * n;
+                paySummary.textContent = `${roomName} · ${n} night${n>1?'s':''} · ${g} guest${g>1?'s':''}`;
+                payTotal.textContent = '$' + total;
+                payBtnTotal.textContent = '$' + total;
+            }
+
+            // ----- NAVIGATION -----
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const page = this.dataset.page;
+                    if (page) navigateTo(page);
+                });
+            });
+
+            // any [data-page] click (including hero buttons)
+            document.querySelectorAll('[data-page]').forEach(el => {
+                if (el.tagName === 'A' && el.closest('.nav-links')) return; // already handled
+                el.addEventListener('click', function(e) {
+                    if (this.tagName === 'A' && this.getAttribute('href') === '#') {
+                        e.preventDefault();
+                    }
+                    const page = this.dataset.page;
+                    if (page) navigateTo(page);
+                });
+            });
+
+            // mobile toggle
+            navToggle.addEventListener('click', function() {
+                navLinksContainer.classList.toggle('open');
+                this.classList.toggle('active');
+            });
+
+            // close nav on link click (mobile)
+            navLinksContainer.querySelectorAll('a').forEach(a => {
+                a.addEventListener('click', () => {
+                    navLinksContainer.classList.remove('open');
+                    navToggle.classList.remove('active');
+                });
+            });
+
+            // header scroll shadow
+            window.addEventListener('scroll', () => {
+                header.classList.toggle('scrolled', window.scrollY > 20);
+            });
+
+            // ----- BOOKING FORM -----
+            bookingForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                const name = document.getElementById('bookName').value.trim();
+                const email = document.getElementById('bookEmail').value.trim();
+                const room = document.getElementById('bookRoom').value;
+                const checkIn = document.getElementById('bookCheckIn').value;
+                const checkOut = document.getElementById('bookCheckOut').value;
+                const guests = document.getElementById('bookGuests').value;
+                const nights = document.getElementById('bookNights').value;
+
+                if (!name || !email || !room || !checkIn || !checkOut) {
+                    showToast('Please fill in all required fields.', 'fas fa-exclamation-circle');
+                    return;
+                }
+
+                // update payment summary
+                updatePaymentSummary();
+
+                // navigate to payment
+                navigateTo('payment');
+                showToast('Booking details saved! Please complete payment.');
+            });
+
+            // update payment summary when booking fields change
+            document.getElementById('bookRoom').addEventListener('change', updatePaymentSummary);
+            document.getElementById('bookNights').addEventListener('input', updatePaymentSummary);
+            document.getElementById('bookGuests').addEventListener('input', updatePaymentSummary);
+
+            // ----- PAYMENT FORM -----
+            paymentForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                const cardName = document.getElementById('cardName').value.trim();
+                const cardNumber = document.getElementById('cardNumber').value.replace(/\s/g, '');
+                const cardExpiry = document.getElementById('cardExpiry').value.trim();
+                const cardCvc = document.getElementById('cardCvc').value.trim();
+
+                if (!cardName || cardNumber.length < 15 || !cardExpiry || !cardCvc) {
+                    showToast('Please fill in all payment details correctly.', 'fas fa-exclamation-circle');
+                    return;
+                }
+
+                // Simulate payment
+                const btn = paymentForm.querySelector('button[type="submit"]');
+                const origText = btn.innerHTML;
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+                btn.disabled = true;
+
+                setTimeout(() => {
+                    btn.innerHTML = '<i class="fas fa-check"></i> Payment Successful!';
+                    showToast('✅ Payment confirmed! Your booking is complete.', 'fas fa-check-circle');
+                    btn.disabled = false;
+                    // reset after a moment
+                    setTimeout(() => {
+                        btn.innerHTML = origText;
+                    }, 2000);
+                }, 1800);
+            });
+
+            // format card number with spaces
+            document.getElementById('cardNumber').addEventListener('input', function(e) {
+                let val = this.value.replace(/\D/g, '');
+                if (val.length > 16) val = val.slice(0, 16);
+                let formatted = '';
+                for (let i = 0; i < val.length; i++) {
+                    if (i > 0 && i % 4 === 0) formatted += ' ';
+                    formatted += val[i];
+                }
+                this.value = formatted;
+            });
+
+            // expiry auto-slash
+            document.getElementById('cardExpiry').addEventListener('input', function(e) {
+                let val = this.value.replace(/\D/g, '');
+                if (val.length > 4) val = val.slice(0, 4);
+                if (val.length >= 2) {
+                    val = val.slice(0, 2) + '/' + val.slice(2);
+                }
+                this.value = val;
+            });
+
+            // cvc numeric only
+            document.getElementById('cardCvc').addEventListener('input', function(e) {
+                this.value = this.value.replace(/\D/g, '').slice(0, 4);
+            });
+
+            // ----- CONTACT FORM -----
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const name = document.getElementById('contactName').value.trim();
+                const email = document.getElementById('contactEmail').value.trim();
+                const msg = document.getElementById('contactMessage').value.trim();
+
+                if (!name || !email || !msg) {
+                    showToast('Please fill in all required fields.', 'fas fa-exclamation-circle');
+                    return;
+                }
+
+                showToast('📩 Message sent! We\'ll get back to you shortly.', 'fas fa-paper-plane');
+                this.reset();
+            });
+
+            // ----- NEWSLETTER -----
+            newsletterForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const input = this.querySelector('input[type="email"]');
+                if (input.value.trim()) {
+                    showToast('📬 Subscribed! Check your inbox for updates.', 'fas fa-envelope');
+                    input.value = '';
+                }
+            });
+
+            // ----- INIT -----
+            renderRoomCards(homeRooms, 3);
+            renderRoomCards(allRooms);
+            updatePaymentSummary();
+
+            // If booking page loads with pre-filled data, update summary
+            // Also set default dates
+            (function setDefaultDates() {
+                const today = new Date();
+                const checkIn = document.getElementById('bookCheckIn');
+                const checkOut = document.getElementById('bookCheckOut');
+                if (checkIn) {
+                    const y = today.getFullYear();
+                    const m = String(today.getMonth() + 1).padStart(2, '0');
+                    const d = String(today.getDate()).padStart(2, '0');
+                    checkIn.value = `${y}-${m}-${d}`;
+                }
+                if (checkOut) {
+                    const future = new Date(today);
+                    future.setDate(today.getDate() + 2);
+                    const y = future.getFullYear();
+                    const m = String(future.getMonth() + 1).padStart(2, '0');
+                    const d = String(future.getDate()).padStart(2, '0');
+                    checkOut.value = `${y}-${m}-${d}`;
+                }
+            })();
+
+            // handle booking from room card "Book Now" on rooms page
+            document.addEventListener('click', function(e) {
+                const btn = e.target.closest('.book-now-btn');
+                if (btn && btn.dataset.room) {
+                    // already handled above
+                }
+            });
+
+            console.log('🏨 Grand Horizon Hotel — All systems ready.');
+        })();
+    </script>
+</body>
+</html>
